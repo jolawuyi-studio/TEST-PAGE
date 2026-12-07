@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOARi Career Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+  <h1>SOARi Career Coach</h1>
+  <p>Get ready for one next step: a master's, a good job or your first business launch. Chat with the coach, draft your plan, then share it with your Journey Coach when you choose.</p>
+  <nav id="nav" aria-label="Sections">
+    <a href="#coach">Coach</a><a href="#readiness">Readiness</a><a href="#plan">My plan</a><a href="#report">Report</a><a href="#opportunities">Opportunities</a><a href="#help">Help</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+
+<section id="v-coach">
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><span class="badge" id="mode">Connecting to the coach…</span><span class="small muted" id="pathLbl"></span></div>
+    <div class="route" id="route"></div>
+  </div>
+  <div class="card">
+    <div id="log" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="composer" id="form">
+      <textarea id="inp" rows="2" placeholder="Type your answer…" aria-label="Your answer"></textarea>
+      <button class="pri" id="send">Send</button>
+    </form>
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="reph">Rephrase</button>
+      <button type="button" id="skip">Skip</button>
+      <button type="button" class="acc" id="draft">Draft my report</button>
+      <button type="button" id="reset" style="margin-left:auto">Start over</button>
+    </div>
+    <p class="small muted" style="margin:10px 0 0">Saved only on this device. Never type your NIN, BVN, bank details or passwords here. The coach helps you plan; a human Journey Coach confirms readiness.</p>
+  </div>
+</section>
+
+<section id="v-readiness" hidden>
+  <div class="card">
+    <h2>How ready am I?</h2>
+    <p class="muted">Each criterion is rated against your specific target, using what you have done or produced. Check every rating and edit the evidence. Your Journey Coach makes the readiness decision.</p>
+    <label for="pw">My pathway</label>
+    <select id="pw"></select>
+    <label for="goal">My next step, in my words</label>
+    <input id="goal" placeholder="e.g. An accounts assistant role in a Lagos SME by June">
+    <div class="meter" id="meter"></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="card" id="crits"></div>
+  <div class="card">
+    <h3>What happens after you share</h3>
+    <table class="stack"><thead><tr><th>Decision</th><th>When the Journey Coach makes it</th><th>What you get</th></tr></thead><tbody>
+      <tr><td>Continue coaching</td><td>Direction is unclear, or most criteria are Evidence missing</td><td>More sessions and small tests to build direction and evidence</td></tr>
+      <tr><td>Empower</td><td>Direction is clear and most criteria are Needs work</td><td>Targeted training on Thrive for your priority gaps, with milestones and badges</td></tr>
+      <tr><td>Support</td><td>Every criterion is Demonstrated</td><td>Mentorship, resources, vacancies, funding and partner referrals</td></tr>
+    </tbody></table>
+    <p class="small muted">You can move back and forth. A skipped question stays Not yet assessed and never counts against you.</p>
+  </div>
+</section>
+
+<section id="v-plan" hidden>
+  <div class="card">
+    <h2>My plan for the next two weeks</h2>
+    <p class="muted">Two or three priority gaps, never more. Start with what blocks your next step most; Evidence missing comes before Needs work.</p>
+    <div id="suggest" class="chips"></div>
+    <div id="gaps"></div>
+    <button type="button" id="addGap">Add a gap</button>
+  </div>
+  <div class="card">
+    <h3>One strength my coach saw</h3>
+    <label for="str">Strength, with the example behind it</label>
+    <textarea id="str" rows="2" placeholder="e.g. Ran a weekly reading club for 30 girls for eight months during NYSC"></textarea>
+    <label for="cons">Constraints that affect the plan</label>
+    <textarea id="cons" rows="2" placeholder="e.g. Shares a laptop; mornings 7–9 are free"></textarea>
+    <label for="facts">Facts to verify, with the official source</label>
+    <textarea id="facts" rows="3" placeholder="e.g. Chevening deadline — chevening.org"></textarea>
+    <label for="qs">Questions for my Journey Coach</label>
+    <textarea id="qs" rows="2"></textarea>
+  </div>
+</section>
+
+<section id="v-report" hidden>
+  <div class="card">
+    <h2>My report</h2>
+    <p class="muted">You own this report. Review it, correct anything wrong on the other tabs, then decide whether to share. Nothing is shared by default.</p>
+    <label class="row" style="font-weight:400"><input type="checkbox" id="c1" style="width:auto"> I have reviewed this report and it is correct</label>
+    <label class="row" style="font-weight:400"><input type="checkbox" id="c2" style="width:auto"> I choose to share this report with a Journey Coach</label>
+    <label class="row" style="font-weight:400"><input type="checkbox" id="c3" style="width:auto"> I also choose to share my full conversation (optional, separate)</label>
+    <pre class="report" id="rep"></pre>
+    <div class="row"><button type="button" class="pri" id="copy">Copy report</button><button type="button" id="copyConvo">Copy conversation</button><span class="small muted" id="copyMsg" role="status"></span></div>
+    <p class="small muted">Paste it into your SOARi Journey Coach channel. You can stop sharing at any time.</p>
+  </div>
+</section>
+
+<section id="v-opportunities" hidden>
+  <div class="card">
+    <h2>Is this opportunity real?</h2>
+    <p class="muted">Run the five-check test before you apply, pay or share anything.</p>
+    <div id="checks"></div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+  <div class="card">
+    <h3>Planning calendar</h3>
+    <p class="small muted">Based on 2026 windows. Dates move each year; always confirm on the official page.</p>
+    <table class="stack"><thead><tr><th>Months</th><th>Windows to watch</th></tr></thead><tbody id="cal"></tbody></table>
+  </div>
+  <div class="card">
+    <h3>Where to look</h3>
+    <table class="stack"><thead><tr><th>Pathway</th><th>Opportunity</th><th>Official page</th></tr></thead><tbody id="opps"></tbody></table>
+  </div>
+</section>
+
+<section id="v-help" hidden>
+  <div class="card">
+    <h2>Need to talk to someone?</h2>
+    <p>If you are thinking about harming yourself, or you are in danger, please reach out now. You don't have to carry this alone. Tell a trusted person and your Journey Coach too.</p>
+    <table class="stack"><thead><tr><th>Line</th><th>Number</th><th>For</th></tr></thead><tbody id="lines"></tbody></table>
+    <p class="small muted">Listed on findahelpline.com/ng, checked December 2026. Numbers can change.</p>
+  </div>
+  <div class="card">
+    <h3>Stay safe</h3>
+    <ul>
+      <li>No genuine employer, scholarship or government programme charges a fee to apply, test, shortlist or "release" funds.</li>
+      <li>Never share your BVN, NIN, bank PIN, OTP or passwords — not with recruiters, agents or this app.</li>
+      <li>Report loan-app abuse to lenderstaskforce@fccpc.gov.ng; trafficking or fake jobs abroad to NAPTIP, 0800 2255 6278 74.</li>
+      <li>Meet interviewers in offices or public places, never hotels or homes. Share your location with someone you trust.</li>
+    </ul>
+  </div>
+</section>
+
+</div></main>
+<script src="app.js"></script>
+</body>
+</html>
