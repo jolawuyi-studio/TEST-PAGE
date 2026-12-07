@@ -27,11 +27,17 @@
     <div class="row" style="justify-content:space-between">
       <div>
         <h2>Career snapshot</h2>
-        <p class="muted">Start with your CV. The coach will check the key sections and identify missing evidence.</p>
+        <p class="muted">Start with your CV. The coach checks it against what matters for your goal and lists the gaps to fill.</p>
       </div>
       <label class="upload-btn" for="cvFile">Upload CV</label>
       <input id="cvFile" type="file" accept=".txt,.md,.csv,.pdf,.doc,.docx" hidden>
     </div>
+    <label for="cvType">Check my CV for</label>
+    <select id="cvType">
+      <option value="TJ">A job: experience, skills, qualifications and results</option>
+      <option value="AE">Further education: an academic CV</option>
+      <option value="BI">Starting a business: industry knowledge, skills and demand</option>
+    </select>
     <label for="cvText">Paste CV text</label>
     <textarea id="cvText" rows="7" placeholder="Paste your CV here if you cannot upload it, or use it to add details not captured by the file."></textarea>
     <div class="row">
@@ -61,14 +67,26 @@
   <div class="card">
     <h2>How ready am I?</h2>
     <p class="muted">Each criterion is rated against your specific target, using what you have done or produced. Check every rating and edit the evidence. Your Journey Coach makes the readiness decision.</p>
-    <label for="pw">My pathway</label>
+    <h3>Where I want to be</h3>
+    <label for="pw">My main immediate goal</label>
     <select id="pw"></select>
     <label for="goal">My next step, in my words</label>
     <input id="goal" placeholder="e.g. An accounts assistant role in a Lagos SME by June">
-    <label for="goalDate">Target date</label>
+    <label for="goalDate">When it should happen</label>
     <input id="goalDate" type="month">
+    <label for="vision">Career ambition, life vision or purpose</label>
+    <textarea id="vision" rows="2" placeholder="e.g. To lead the finance team of a growing Nigerian business and mentor young accountants"></textarea>
+    <div class="grid2"><div><label for="cgoal">Career goal (3–5 years)</label>
+    <input id="cgoal" placeholder="e.g. Chartered accountant (ICAN) and finance manager"></div>
+    <div><label for="mission">Mission statement</label>
+    <input id="mission" placeholder="e.g. I help small businesses keep honest, clear books"></div></div>
+    <p class="small muted" id="clarity"></p>
+  </div>
+  <div class="card">
+    <h3>My readiness level</h3>
     <div class="meter" id="meter"></div>
     <div class="legend" id="legend"></div>
+    <p id="level" class="level"></p>
   </div>
   <div class="card" id="crits"></div>
   <div class="card">
@@ -85,7 +103,7 @@
 <section id="v-plan" hidden>
   <div class="card">
     <h2>My plan for the next two weeks</h2>
-    <p class="muted">Two or three priority gaps, never more. Start with what blocks your next step most; Evidence missing comes before Needs work.</p>
+    <p class="muted">Two or three priority gaps, never more. Start with what blocks your next step most; Evidence missing comes before Needs work. CV fixes and the full timeline appear on the Report.</p>
     <div id="suggest" class="chips"></div>
     <div id="gaps"></div>
     <button type="button" id="addGap">Add a gap</button>
