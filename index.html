@@ -23,6 +23,23 @@
     <div class="row" style="justify-content:space-between"><span class="badge" id="mode">Connecting to the coach…</span><span class="small muted" id="pathLbl"></span></div>
     <div class="route" id="route"></div>
   </div>
+  <div class="card cv-card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <h2>Career snapshot</h2>
+        <p class="muted">Start with your CV. The coach will check the key sections and identify missing evidence.</p>
+      </div>
+      <label class="upload-btn" for="cvFile">Upload CV</label>
+      <input id="cvFile" type="file" accept=".txt,.md,.csv,.pdf,.doc,.docx" hidden>
+    </div>
+    <label for="cvText">Paste CV text</label>
+    <textarea id="cvText" rows="7" placeholder="Paste your CV here if you cannot upload it, or use it to add details not captured by the file."></textarea>
+    <div class="row">
+      <button type="button" class="pri" id="assessCv">Assess my CV</button>
+      <span class="small muted" id="cvStatus" role="status"></span>
+    </div>
+    <div id="cvAssessment" class="cv-assessment" hidden></div>
+  </div>
   <div class="card">
     <div id="log" aria-live="polite"></div>
     <div class="chips" id="chips"></div>
@@ -48,6 +65,8 @@
     <select id="pw"></select>
     <label for="goal">My next step, in my words</label>
     <input id="goal" placeholder="e.g. An accounts assistant role in a Lagos SME by June">
+    <label for="goalDate">Target date</label>
+    <input id="goalDate" type="month">
     <div class="meter" id="meter"></div>
     <div class="legend" id="legend"></div>
   </div>

@@ -35,7 +35,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
 const KEY="soari-coach-v1";
-const blank=()=>({msgs:[{r:"c",t:FIRST,ch:[],st:1}],stage:1,pathway:"",goal:"",ratings:{},gaps:[],strength:"",cons:"",facts:"",qs:"",consent:{},g:0});
+const blank=()=>({msgs:[{r:"c",t:FIRST,ch:[],st:1}],stage:1,pathway:"",goal:"",goalDate:"",cvText:"",cvAssessment:[],ratings:{},gaps:[],strength:"",cons:"",facts:"",qs:"",consent:{},g:0});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let sample=null,busy=false,guided=false;
@@ -136,6 +136,52 @@ function guidedNext(ans){
 }
 function setMode(){$("mode").textContent=guided?"Guided mode":"AI coach";}
 
+function renderCvAssessment(){
+  $("cvText").value=S.cvText||"";
+  const items=S.cvAssessment||[];
+  $("cvAssessment").hidden=!items.length;
+  if(!items.length)return;
+  $("cvAssessment").innerHTML=items.map(item=>`<div class="cv-item ${item.present?"present":"missing"}"><strong>${esc(item.name)}</strong><span class="small ${item.present?"":"muted"}">${item.present?"Present":"Missing or unclear"}</span></div>`).join("");
+}
+function assessCv(){
+  const text=($("cvText").value||"").trim();
+  S.cvText=text;
+  if(text.length<40){
+    $("cvStatus").textContent="Paste a little more CV detail before assessing.";
+    S.cvAssessment=[];
+    save();renderCvAssessment();return;
+  }
+  const lower=text.toLowerCase();
+  const checks=[
+    ["Contact and links",/@|linkedin|portfolio|github|\b\d{10,11}\b/],
+    ["Career summary",/summary|profile|objective|career/],
+    ["Work experience",/experience|employment|internship|siwes|nysc|volunteer|role|position/],
+    ["Education",/education|university|polytechnic|college|bachelor|hnd|ond|b\.sc|b\.tech/],
+    ["Skills",/skills|proficient|competent|software|tool/],
+    ["Achievements and evidence",/\d+%|\d+\b|achieved|improved|increased|reduced|led|managed|delivered|raised/],
+    ["Dates and timeline",/\b(19|20)\d{2}\b|present|month|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/],
+    ["Certifications and training",/certificate|certification|course|training|workshop/]
+  ];
+  S.cvAssessment=checks.map(([name,re])=>({name,present:re.test(lower)}));
+  const missing=S.cvAssessment.filter(x=>!x.present).length;
+  $("cvStatus").textContent=missing?`${missing} key area${missing===1?"":"s"} need attention. Review the results below.`:"Your CV appears to cover the key areas.";
+  save();renderCvAssessment();
+}
+$("cvText").oninput=e=>{S.cvText=e.target.value;save()};
+$("assessCv").onclick=assessCv;
+$("cvFile").onchange=async e=>{
+  const file=e.target.files?.[0];if(!file)return;
+  if(!/\.(txt|md|csv)$/i.test(file.name)){
+    $("cvStatus").textContent="PDF and Word files cannot be read directly here. Please paste the CV text.";
+    return;
+  }
+  try{
+    const text=await file.text();$("cvText").value=text;S.cvText=text;save();assessCv();
+  }catch(err){
+    $("cvStatus").textContent="Could not read this file. Please paste the CV text.";
+  }
+};
+
 $("form").addEventListener("submit",e=>{e.preventDefault();userSay($("inp").value)});
 $("inp").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();userSay($("inp").value)}});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)userSay(b.textContent,true)});
@@ -171,7 +217,7 @@ ${convo}`;
 /* ---------- readiness ---------- */
 $("pw").innerHTML='<option value="">Choose…</option>'+Object.entries(RUB).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("");
 function renderReady(){
-  $("pw").value=S.pathway;$("goal").value=S.goal;
+  $("pw").value=S.pathway;$("goal").value=S.goal;$("goalDate").value=S.goalDate||"";
   const p=S.pathway;
   if(!p){$("crits").innerHTML='<p class="muted">Choose a pathway to see its criteria.</p>';$("meter").innerHTML="";$("legend").innerHTML="";return}
   const cnt={D:0,NW:0,EM:0,NA:0};
@@ -186,6 +232,7 @@ function renderReady(){
 }
 $("pw").onchange=e=>{S.pathway=e.target.value;save();renderReady();renderRoute()};
 $("goal").oninput=e=>{S.goal=e.target.value;save()};
+$("goalDate").oninput=e=>{S.goalDate=e.target.value;save()};
 $("crits").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const i=b.closest(".crit").dataset.i,k=S.pathway+":"+i;S.ratings[k]={...(S.ratings[k]||{e:""}),r:b.dataset.r};save();renderReady()});
 $("crits").addEventListener("input",e=>{if(!e.target.matches("[data-e]"))return;const i=e.target.closest(".crit").dataset.i,k=S.pathway+":"+i;S.ratings[k]={...(S.ratings[k]||{r:""}),e:e.target.value};save()});
 
@@ -217,6 +264,11 @@ function reportText(){
   const p=S.pathway,L=[];
   L.push("SOARi JOURNEY REPORT (draft by the talent with the AI coach)","Date: "+ymd(new Date()),"");
   L.push("Pathway: "+(p?RUB[p].n:"Not chosen yet"),"Goal (my words): "+(S.goal||"—"),"");
+  L.push("Target date: "+(S.goalDate||"Not set"),"");
+  if(S.cvAssessment?.length){
+    const missing=S.cvAssessment.filter(x=>!x.present).map(x=>x.name);
+    L.push("CV CHECK","Present: "+S.cvAssessment.filter(x=>x.present).map(x=>x.name).join(", "),missing.length?"Needs attention: "+missing.join(", "):"Needs attention: None identified","");
+  }
   L.push("Strength: "+(S.strength||"—"),"");
   if(p){L.push("READINESS RUBRIC");RUB[p].c.forEach((c,i)=>{const v=S.ratings[p+":"+i]||{};L.push(`• ${c[0]}: ${RL[v.r]||"Not yet assessed"}`+(v.e?` — ${v.e}`:""))});L.push("")}
   L.push("PRIORITY GAPS AND PLAN");
@@ -255,7 +307,7 @@ function route(){
   document.querySelectorAll("#nav a").forEach(a=>a.getAttribute("href")==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   if(v==="readiness")renderReady();if(v==="plan")renderPlan();if(v==="report")renderReport();if(v==="coach")renderLog();
 }
-function renderAll(){route();verdict()}
+function renderAll(){route();verdict();renderCvAssessment()}
 addEventListener("hashchange",route);
 renderAll();
 

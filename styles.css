@@ -51,6 +51,9 @@ label{font-weight:600;font-size:15px;display:block;margin:10px 0 4px}
 .chips button{border-radius:999px;border-color:var(--g);color:var(--ink)}
 .composer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
 .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;background:var(--g2)}
+.cv-card h2{margin-bottom:.2em}.upload-btn{margin:0;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--g);color:var(--g);display:flex;align-items:center;cursor:pointer;font-weight:700}
+.cv-assessment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.cv-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px}.cv-item strong{display:block}.cv-item.present{border-left:4px solid var(--d)}.cv-item.missing{border-left:4px solid var(--em)}
 /* rubric */
 .crit{border-top:1px solid var(--line);padding:14px 0}
 .crit:first-of-type{border-top:0}
@@ -72,5 +75,5 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;
 th{font-size:14px;color:var(--mute)}
 .verdict{padding:12px;border-radius:12px;font-weight:700;margin-top:10px}
 [hidden]{display:none!important}
-@media(max-width:600px){.grid2{grid-template-columns:1fr}.route .lbl{font-size:11px}.msg{max-width:94%}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.cv-assessment{grid-template-columns:1fr}.route .lbl{font-size:11px}.msg{max-width:94%}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}}
 @media(prefers-reduced-motion:no-preference){.msg{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
